@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#2563eb">
+
+  <!-- PWA -->
+  <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/icon-192.png' | relative_url }}">
+
+  <!-- Fuentes e iconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+  <!-- Chart.js (usado por Dashboard y módulos con gráficos) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="app-layout">
+    {% include sidebar.html %}
+
+    <div class="main">
+      {% include topbar.html %}
+      <main class="main__content">
+        {{ content }}
+      </main>
+    </div>
+  </div>
+
+  <!-- Núcleo de la aplicación (orden importa: db -> utils -> app -> backup) -->
+  <script src="{{ '/assets/js/db.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/utils.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/app.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/backup.js' | relative_url }}"></script>
+
+  {% if page.scripts %}
+    {% for script in page.scripts %}
+      <script src="{{ script | relative_url }}"></script>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>

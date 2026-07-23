@@ -1,0 +1,67 @@
+---
+layout: default
+title: Horario
+scripts:
+  - /assets/js/horario.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left">
+    <p class="text-secondary" style="margin:0;"><i class="fa-solid fa-circle-info"></i> Haz clic en una celda para asignar o editar una clase.</p>
+  </div>
+  <button class="btn btn--ghost" id="btnConfigurarHoras"><i class="fa-solid fa-clock"></i> Configurar horas</button>
+</div>
+
+<div class="card">
+  <div id="horarioGridWrap" class="horario-grid"></div>
+</div>
+
+<!-- Modal asignar clase -->
+<div class="modal-overlay" id="modalClase">
+  <div class="modal">
+    <div class="modal__header">
+      <h3><i class="fa-solid fa-calendar-days"></i> Asignar clase</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalClase')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body">
+      <form id="formClase">
+        <input type="hidden" id="claseId">
+        <input type="hidden" id="claseDia">
+        <input type="hidden" id="claseHoraInicio">
+        <input type="hidden" id="claseHoraFin">
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label id="claseHorarioLabel" style="font-weight:700;color:var(--text-primary);"></label>
+          </div>
+          <div class="form-field"><label>Curso *</label><select id="claseCurso" required></select></div>
+          <div class="form-field"><label>Asignatura *</label><select id="claseAsignatura" required></select></div>
+          <div class="form-field"><label>Aula</label><input type="text" id="claseAula" placeholder="Ej. Taller 2"></div>
+          <div class="form-field form-field--full"><label>Observaciones</label><textarea id="claseObservaciones"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--danger" id="btnQuitarClase" style="margin-right:auto;"><i class="fa-solid fa-trash"></i> Quitar clase</button>
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalClase')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarClase"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal configurar franjas horarias -->
+<div class="modal-overlay" id="modalHoras">
+  <div class="modal modal--pequeño">
+    <div class="modal__header">
+      <h3><i class="fa-solid fa-clock"></i> Configurar franjas horarias</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalHoras')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body">
+      <p class="text-secondary" style="margin-top:0;">Una franja por línea, formato <code>HH:MM-HH:MM</code>.</p>
+      <textarea id="franjasTexto" rows="10" style="width:100%; font-family:monospace; padding:10px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-surface-alt); color:var(--text-primary);"></textarea>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalHoras')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarFranjas"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>

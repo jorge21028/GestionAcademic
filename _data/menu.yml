@@ -1,0 +1,81 @@
+# Menú de navegación del sistema.
+# disponible: true  -> el módulo está implementado (Fase 1)
+# disponible: false -> aparece deshabilitado con etiqueta "Próximamente" (fases siguientes)
+secciones:
+  - titulo: "Principal"
+    items:
+      - nombre: "Dashboard"
+        icono: "fa-solid fa-gauge-high"
+        url: "/"
+        disponible: true
+
+  - titulo: "Gestión académica"
+    items:
+      - nombre: "Cursos"
+        icono: "fa-solid fa-chalkboard"
+        url: "/pages/cursos.html"
+        disponible: true
+      - nombre: "Asignaturas"
+        icono: "fa-solid fa-book"
+        url: "/pages/asignaturas.html"
+        disponible: true
+      - nombre: "Estudiantes"
+        icono: "fa-solid fa-users"
+        url: "/pages/estudiantes.html"
+        disponible: true
+      - nombre: "Horario"
+        icono: "fa-solid fa-calendar-days"
+        url: "/pages/horario.html"
+        disponible: true
+
+  - titulo: "Planificación y trabajo docente"
+    items:
+      - nombre: "Planificaciones"
+        icono: "fa-solid fa-file-pen"
+        url: "#"
+        disponible: false
+      - nombre: "Actividades"
+        icono: "fa-solid fa-list-check"
+        url: "#"
+        disponible: false
+      - nombre: "Incidencias / Diario"
+        icono: "fa-solid fa-book-journal-whills"
+        url: "#"
+        disponible: false
+      - nombre: "Asistencia"
+        icono: "fa-solid fa-clipboard-user"
+        url: "#"
+        disponible: false
+
+  - titulo: "Evaluación"
+    items:
+      - nombre: "Sistema de evaluación"
+        icono: "fa-solid fa-star-half-stroke"
+        url: "#"
+        disponible: false
+
+  - titulo: "Herramientas"
+    items:
+      - nombre: "Ruleta de estudiantes"
+        icono: "fa-solid fa-dharmachakra"
+        url: "#"
+        disponible: false
+      - nombre: "Calendario docente"
+        icono: "fa-regular fa-calendar"
+        url: "#"
+        disponible: false
+      - nombre: "Gestión documental"
+        icono: "fa-solid fa-folder-open"
+        url: "#"
+        disponible: false
+      - nombre: "Reportes"
+        icono: "fa-solid fa-chart-column"
+        url: "#"
+        disponible: false
+
+  - titulo: "Sistema"
+    items:
+      - nombre: "Configuración"
+        icono: "fa-solid fa-gear"
+        url: "#"
+        disponible: false

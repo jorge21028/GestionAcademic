@@ -1,0 +1,79 @@
+---
+layout: default
+title: Asignaturas
+scripts:
+  - /assets/js/asignaturas.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left">
+    <div class="search-input">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="buscarAsignatura" placeholder="Buscar asignatura...">
+    </div>
+    <select class="filtro" id="filtroCursoAsig"><option value="">Curso (todos)</option></select>
+  </div>
+  <button class="btn btn--primary" id="btnNuevaAsignatura"><i class="fa-solid fa-plus"></i> Nueva asignatura</button>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th></th><th>Asignatura</th><th>Código</th><th>Curso</th><th>Horas</th><th style="text-align:right;">Acciones</th></tr>
+    </thead>
+    <tbody id="tablaAsignaturas"></tbody>
+  </table>
+</div>
+<div id="asignaturasEmptyState"></div>
+
+<div class="modal-overlay" id="modalAsignatura">
+  <div class="modal">
+    <div class="modal__header">
+      <h3 id="modalAsignaturaTitulo"><i class="fa-solid fa-book"></i> Nueva asignatura</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalAsignatura')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body">
+      <form id="formAsignatura">
+        <input type="hidden" id="asignaturaId">
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label>Nombre de la asignatura *</label>
+            <input type="text" id="asignaturaNombre" required placeholder="Ej. Programación de Software">
+          </div>
+          <div class="form-field">
+            <label>Código</label>
+            <input type="text" id="asignaturaCodigo" placeholder="Ej. PRG-101">
+          </div>
+          <div class="form-field">
+            <label>Curso *</label>
+            <select id="asignaturaCurso" required></select>
+          </div>
+          <div class="form-field">
+            <label>Cantidad de horas (semanales)</label>
+            <input type="number" id="asignaturaHoras" min="0" placeholder="Ej. 4">
+          </div>
+          <div class="form-field">
+            <label>Color</label>
+            <input type="color" id="asignaturaColor" value="#16a34a" style="height:40px;">
+          </div>
+          <div class="form-field form-field--full">
+            <label>Competencias</label>
+            <textarea id="asignaturaCompetencias" placeholder="Competencias fundamentales y específicas..."></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <label>Resultados de Aprendizaje (RA)</label>
+            <textarea id="asignaturaRA" placeholder="RA asociados a esta asignatura..."></textarea>
+          </div>
+          <div class="form-field form-field--full">
+            <label>Descripción</label>
+            <textarea id="asignaturaDescripcion"></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalAsignatura')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarAsignatura"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>

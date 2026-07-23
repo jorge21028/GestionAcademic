@@ -1,0 +1,93 @@
+---
+layout: default
+title: Cursos
+scripts:
+  - /assets/js/cursos.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left">
+    <div class="search-input">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="buscarCurso" placeholder="Buscar curso...">
+    </div>
+    <select class="filtro" id="filtroAnio"><option value="">Año escolar (todos)</option></select>
+    <select class="filtro" id="filtroTurno">
+      <option value="">Turno (todos)</option>
+      <option value="matutino">Matutino</option>
+      <option value="vespertino">Vespertino</option>
+      <option value="nocturno">Nocturno</option>
+    </select>
+  </div>
+  <button class="btn btn--primary" id="btnNuevoCurso"><i class="fa-solid fa-plus"></i> Nuevo curso</button>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th></th><th>Curso</th><th>Grado</th><th>Sección</th><th>Turno</th>
+        <th>Año escolar</th><th>Estudiantes</th><th style="text-align:right;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="tablaCursos"></tbody>
+  </table>
+</div>
+<div id="cursosEmptyState"></div>
+
+<!-- Modal Curso -->
+<div class="modal-overlay" id="modalCurso">
+  <div class="modal">
+    <div class="modal__header">
+      <h3 id="modalCursoTitulo"><i class="fa-solid fa-chalkboard"></i> Nuevo curso</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalCurso')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body">
+      <form id="formCurso">
+        <input type="hidden" id="cursoId">
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label>Nombre del curso *</label>
+            <input type="text" id="cursoNombre" required placeholder="Ej. 1ro A Informática">
+          </div>
+          <div class="form-field">
+            <label>Grado *</label>
+            <input type="text" id="cursoGrado" required placeholder="Ej. 1ro">
+          </div>
+          <div class="form-field">
+            <label>Sección</label>
+            <input type="text" id="cursoSeccion" placeholder="Ej. A">
+          </div>
+          <div class="form-field">
+            <label>Año escolar *</label>
+            <input type="text" id="cursoAnio" required placeholder="Ej. 2025-2026">
+          </div>
+          <div class="form-field">
+            <label>Turno</label>
+            <select id="cursoTurno">
+              <option value="matutino">Matutino</option>
+              <option value="vespertino">Vespertino</option>
+              <option value="nocturno">Nocturno</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Tutor(a) del curso</label>
+            <input type="text" id="cursoTutor" placeholder="Nombre del tutor">
+          </div>
+          <div class="form-field">
+            <label>Color identificativo</label>
+            <input type="color" id="cursoColor" value="#2563eb" style="height:40px;">
+          </div>
+          <div class="form-field form-field--full">
+            <label>Observaciones</label>
+            <textarea id="cursoObservaciones" placeholder="Notas adicionales sobre el curso..."></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalCurso')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarCurso"><i class="fa-solid fa-floppy-disk"></i> Guardar curso</button>
+    </div>
+  </div>
+</div>

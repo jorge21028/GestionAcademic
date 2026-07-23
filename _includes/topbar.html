@@ -1,0 +1,27 @@
+<header class="topbar">
+  <button class="topbar__menu-btn" id="sidebarToggle" aria-label="Abrir menú">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <div class="topbar__search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="buscadorGlobal" placeholder="Buscar cursos, estudiantes, asignaturas...">
+  </div>
+
+  <div class="topbar__actions">
+    <span class="topbar__clock" id="relojActual"></span>
+    <button class="icon-btn" id="btnRespaldoRapido" title="Exportar respaldo rápido">
+      <i class="fa-solid fa-cloud-arrow-down"></i>
+    </button>
+    <button class="icon-btn" id="themeToggle" title="Cambiar tema">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('btnRespaldoRapido');
+    if (btn) btn.addEventListener('click', () => Backup.exportar());
+  });
+</script>

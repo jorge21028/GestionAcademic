@@ -1,0 +1,92 @@
+---
+layout: default
+title: Estudiantes
+scripts:
+  - /assets/js/estudiantes.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left">
+    <div class="search-input">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="buscarEstudiante" placeholder="Buscar por nombre o matrícula...">
+    </div>
+    <select class="filtro" id="filtroCursoEst"><option value="">Curso (todos)</option></select>
+    <select class="filtro" id="filtroEstado">
+      <option value="">Estado (todos)</option>
+      <option value="activo">Activo</option>
+      <option value="inactivo">Inactivo</option>
+    </select>
+  </div>
+  <div class="flex gap-8">
+    <button class="btn btn--ghost" id="btnExportarEstudiantes"><i class="fa-solid fa-file-export"></i> Exportar CSV</button>
+    <button class="btn btn--primary" id="btnNuevoEstudiante"><i class="fa-solid fa-plus"></i> Nuevo estudiante</button>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr><th></th><th>Nombre</th><th>Matrícula</th><th>Curso</th><th>Edad</th><th>Estado</th><th style="text-align:right;">Acciones</th></tr>
+    </thead>
+    <tbody id="tablaEstudiantes"></tbody>
+  </table>
+</div>
+<div id="estudiantesEmptyState"></div>
+
+<!-- Modal Formulario Estudiante -->
+<div class="modal-overlay" id="modalEstudiante">
+  <div class="modal modal--grande">
+    <div class="modal__header">
+      <h3 id="modalEstudianteTitulo"><i class="fa-solid fa-user-graduate"></i> Nuevo estudiante</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalEstudiante')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body">
+      <form id="formEstudiante">
+        <input type="hidden" id="estudianteId">
+        <div class="form-grid form-grid--3">
+          <div class="form-field form-field--full flex gap-8" style="align-items:center;">
+            <img id="fotoPreview" class="avatar" style="width:64px;height:64px;font-size:1.2rem;" src="">
+            <input type="file" id="estudianteFoto" accept="image/*">
+          </div>
+          <div class="form-field"><label>Nombre *</label><input type="text" id="estudianteNombre" required></div>
+          <div class="form-field"><label>Apellido *</label><input type="text" id="estudianteApellido" required></div>
+          <div class="form-field"><label>Sexo</label>
+            <select id="estudianteSexo"><option value="M">Masculino</option><option value="F">Femenino</option></select>
+          </div>
+          <div class="form-field"><label>Matrícula *</label><input type="text" id="estudianteMatricula" required></div>
+          <div class="form-field"><label>Curso *</label><select id="estudianteCurso" required></select></div>
+          <div class="form-field"><label>Fecha de nacimiento</label><input type="date" id="estudianteFechaNacimiento"></div>
+          <div class="form-field"><label>Teléfono</label><input type="text" id="estudianteTelefono"></div>
+          <div class="form-field"><label>Correo</label><input type="email" id="estudianteCorreo"></div>
+          <div class="form-field"><label>Estado</label>
+            <select id="estudianteEstado"><option value="activo">Activo</option><option value="inactivo">Inactivo</option></select>
+          </div>
+          <div class="form-field"><label>Nombre del padre</label><input type="text" id="estudiantePadre"></div>
+          <div class="form-field"><label>Nombre de la madre</label><input type="text" id="estudianteMadre"></div>
+          <div class="form-field"><label>Tutor(a)</label><input type="text" id="estudianteTutor"></div>
+          <div class="form-field form-field--full"><label>Dirección</label><input type="text" id="estudianteDireccion"></div>
+          <div class="form-field form-field--full"><label>Observaciones</label><textarea id="estudianteObservaciones"></textarea></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalEstudiante')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarEstudiante"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Ficha del estudiante -->
+<div class="modal-overlay" id="modalFicha">
+  <div class="modal modal--grande">
+    <div class="modal__header">
+      <h3><i class="fa-solid fa-id-card"></i> Ficha del estudiante</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalFicha')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal__body" id="fichaContenido"></div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalFicha')">Cerrar</button>
+    </div>
+  </div>
+</div>

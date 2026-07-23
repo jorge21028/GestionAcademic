@@ -1,0 +1,35 @@
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__brand">
+    <i class="fa-solid fa-graduation-cap"></i>
+    <span>MiDED</span>
+  </div>
+
+  <nav class="sidebar__nav">
+    {% for seccion in site.data.menu.secciones %}
+      <div class="sidebar__section-title">{{ seccion.titulo }}</div>
+      <ul>
+        {% for item in seccion.items %}
+          <li>
+            {% if item.disponible %}
+              <a href="{{ item.url | relative_url }}" class="sidebar__link">
+                <i class="{{ item.icono }}"></i>
+                <span>{{ item.nombre }}</span>
+              </a>
+            {% else %}
+              <a href="#" class="sidebar__link" style="opacity:0.45; cursor:not-allowed;" onclick="event.preventDefault(); App.toast('Este módulo llega en la próxima fase', 'info');">
+                <i class="{{ item.icono }}"></i>
+                <span>{{ item.nombre }}</span>
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </nav>
+
+  <button class="sidebar__collapse-btn" id="sidebarCollapse">
+    <i class="fa-solid fa-angles-left"></i>
+    <span>Colapsar menú</span>
+  </button>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
