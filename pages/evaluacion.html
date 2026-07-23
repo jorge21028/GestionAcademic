@@ -1,0 +1,227 @@
+---
+layout: default
+title: Evaluación
+scripts:
+  - /assets/js/evaluacion.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left" style="gap:10px; flex-wrap:wrap;">
+    <button class="btn btn--primary" data-tab="ra" onclick="EvaluacionModulo.cambiarTab('ra')"><i class="fa-solid fa-bullseye"></i> RA y Competencias</button>
+    <button class="btn btn--ghost" data-tab="instrumentos" onclick="EvaluacionModulo.cambiarTab('instrumentos')"><i class="fa-solid fa-ruler-combined"></i> Instrumentos</button>
+    <button class="btn btn--ghost" data-tab="actividades" onclick="EvaluacionModulo.cambiarTab('actividades')"><i class="fa-solid fa-list-check"></i> Actividades evaluativas</button>
+    <button class="btn btn--ghost" data-tab="calificar" onclick="EvaluacionModulo.cambiarTab('calificar')"><i class="fa-solid fa-pen-to-square"></i> Calificar</button>
+    <button class="btn btn--ghost" data-tab="reportes" onclick="EvaluacionModulo.cambiarTab('reportes')"><i class="fa-solid fa-chart-column"></i> Reportes</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: RA Y COMPETENCIAS ===================== -->
+<div id="tabRa">
+  <div class="dashboard-grid">
+    <div>
+      <div class="flex-between mb-16">
+        <h3 style="margin:0;">Resultados de Aprendizaje (RA)</h3>
+        <button class="btn btn--primary btn--sm" id="btnNuevoRA"><i class="fa-solid fa-plus"></i> Nuevo RA</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Código</th><th>Nombre</th><th>Asignatura</th><th>Valor</th><th style="text-align:right;">Acciones</th></tr></thead>
+          <tbody id="tablaRA"></tbody>
+        </table>
+      </div>
+      <div id="raEmptyState"></div>
+    </div>
+    <div>
+      <div class="flex-between mb-16">
+        <h3 style="margin:0;">Competencias</h3>
+        <button class="btn btn--primary btn--sm" id="btnNuevaCompetencia"><i class="fa-solid fa-plus"></i> Nueva</button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Nombre</th><th>Tipo</th><th style="text-align:right;">Acciones</th></tr></thead>
+          <tbody id="tablaCompetencias"></tbody>
+        </table>
+      </div>
+      <div id="competenciasEmptyState"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TAB: INSTRUMENTOS ===================== -->
+<div id="tabInstrumentos" class="hidden">
+  <div class="flex-between mb-16">
+    <p class="text-secondary" style="margin:0;">Rúbricas, listas de cotejo y escalas de valoración reutilizables.</p>
+    <button class="btn btn--primary btn--sm" id="btnNuevoInstrumento"><i class="fa-solid fa-plus"></i> Nuevo instrumento</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Nombre</th><th>Tipo</th><th>Indicadores</th><th style="text-align:right;">Acciones</th></tr></thead>
+      <tbody id="tablaInstrumentos"></tbody>
+    </table>
+  </div>
+  <div id="instrumentosEmptyState"></div>
+</div>
+
+<!-- ===================== TAB: ACTIVIDADES EVALUATIVAS ===================== -->
+<div id="tabActividades" class="hidden">
+  <div class="flex-between mb-16">
+    <p class="text-secondary" style="margin:0;">Actividades vinculadas a un RA que generan nota.</p>
+    <button class="btn btn--primary btn--sm" id="btnNuevaActividadEval"><i class="fa-solid fa-plus"></i> Nueva actividad</button>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Título</th><th>Curso</th><th>Asignatura</th><th>RA</th><th>Valor</th><th>Fecha</th><th style="text-align:right;">Acciones</th></tr></thead>
+      <tbody id="tablaActividadesEval"></tbody>
+    </table>
+  </div>
+  <div id="actividadesEvalEmptyState"></div>
+</div>
+
+<!-- ===================== TAB: CALIFICAR ===================== -->
+<div id="tabCalificar" class="hidden">
+  <div class="card mb-16">
+    <div class="form-field">
+      <label>Actividad evaluativa *</label>
+      <select id="calificarActividad"></select>
+    </div>
+  </div>
+  <div id="calificarContenido"></div>
+</div>
+
+<!-- ===================== TAB: REPORTES ===================== -->
+<div id="tabReportesEval" class="hidden">
+  <div class="card mb-16">
+    <div class="form-grid form-grid--3">
+      <div class="form-field"><label>Curso *</label><select id="reporteEvalCurso"></select></div>
+      <div class="form-field"><label>Asignatura</label><select id="reporteEvalAsignatura"><option value="">Todas</option></select></div>
+      <div class="form-field" style="justify-content:flex-end;">
+        <button class="btn btn--primary" id="btnGenerarReporteEval"><i class="fa-solid fa-magnifying-glass-chart"></i> Generar</button>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-grid mb-16">
+    <div class="card">
+      <div class="card__header"><h3 class="card__title"><i class="fa-solid fa-chart-simple"></i> Promedio por estudiante</h3></div>
+      <canvas id="graficoEvaluacion" height="220"></canvas>
+    </div>
+    <div class="card">
+      <div class="card__header"><h3 class="card__title"><i class="fa-solid fa-bullseye"></i> Promedio por RA</h3></div>
+      <div id="promedioPorRA"></div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Estudiante</th><th>Actividades evaluadas</th><th>Promedio</th></tr></thead>
+      <tbody id="cuerpoReporteEval"></tbody>
+    </table>
+  </div>
+  <div id="reporteEvalEmptyState"></div>
+</div>
+
+<!-- ===================== MODAL: RA ===================== -->
+<div class="modal-overlay" id="modalRA">
+  <div class="modal">
+    <div class="modal__header"><h3 id="modalRATitulo"><i class="fa-solid fa-bullseye"></i> Nuevo RA</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalRA')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal__body">
+      <form id="formRA">
+        <input type="hidden" id="raId">
+        <div class="form-grid">
+          <div class="form-field form-field--full"><label>Nombre *</label><input type="text" id="raNombre" required></div>
+          <div class="form-field"><label>Código</label><input type="text" id="raCodigo" placeholder="Ej. RA1"></div>
+          <div class="form-field"><label>Valor (%)</label><input type="number" id="raValor" min="0" max="100" placeholder="Ej. 25"></div>
+          <div class="form-field"><label>Asignatura *</label><select id="raAsignatura" required></select></div>
+          <div class="form-field"><label>Competencia relacionada</label><select id="raCompetencia"><option value="">Ninguna</option></select></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalRA')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarRA"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: COMPETENCIA ===================== -->
+<div class="modal-overlay" id="modalCompetencia">
+  <div class="modal modal--pequeño">
+    <div class="modal__header"><h3 id="modalCompetenciaTitulo"><i class="fa-solid fa-star"></i> Nueva competencia</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalCompetencia')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal__body">
+      <form id="formCompetencia">
+        <input type="hidden" id="competenciaId">
+        <div class="form-field form-field--full mb-16"><label>Nombre *</label><input type="text" id="competenciaNombre" required></div>
+        <div class="form-field form-field--full mb-16"><label>Tipo</label>
+          <select id="competenciaTipo"><option value="fundamental">Fundamental</option><option value="especifica">Específica</option></select>
+        </div>
+        <div class="form-field form-field--full"><label>Descripción</label><textarea id="competenciaDescripcion"></textarea></div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalCompetencia')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarCompetencia"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: INSTRUMENTO ===================== -->
+<div class="modal-overlay" id="modalInstrumento">
+  <div class="modal modal--grande">
+    <div class="modal__header"><h3 id="modalInstrumentoTitulo"><i class="fa-solid fa-ruler-combined"></i> Nuevo instrumento</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalInstrumento')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal__body">
+      <form id="formInstrumento">
+        <input type="hidden" id="instrumentoId">
+        <div class="form-grid mb-16">
+          <div class="form-field"><label>Nombre *</label><input type="text" id="instrumentoNombre" required></div>
+          <div class="form-field"><label>Tipo</label>
+            <select id="instrumentoTipo">
+              <option value="rubrica">Rúbrica</option>
+              <option value="lista_cotejo">Lista de cotejo</option>
+              <option value="escala">Escala de valoración</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-between mb-16">
+          <label style="font-weight:700;">Indicadores (escala oficial: Estratégico=4, Autónomo=3, Resolutivo=2, Receptivo=1)</label>
+          <div class="flex gap-8">
+            <button type="button" class="btn btn--ghost btn--sm" id="btnCargarIndicadoresDefecto"><i class="fa-solid fa-wand-magic-sparkles"></i> Cargar escala oficial</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btnAgregarIndicador"><i class="fa-solid fa-plus"></i> Agregar indicador</button>
+          </div>
+        </div>
+        <div id="listaIndicadores"></div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalInstrumento')">Cancelar</button>
+      <button class="btn btn--ghost" id="btnDuplicarInstrumento"><i class="fa-regular fa-copy"></i> Guardar como nuevo (duplicar)</button>
+      <button class="btn btn--primary" id="btnGuardarInstrumento"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: ACTIVIDAD EVALUATIVA ===================== -->
+<div class="modal-overlay" id="modalActividadEval">
+  <div class="modal">
+    <div class="modal__header"><h3 id="modalActividadEvalTitulo"><i class="fa-solid fa-list-check"></i> Nueva actividad evaluativa</h3>
+      <button class="modal__close" onclick="App.cerrarModal('modalActividadEval')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal__body">
+      <form id="formActividadEval">
+        <input type="hidden" id="actEvalId">
+        <div class="form-grid">
+          <div class="form-field form-field--full"><label>Título *</label><input type="text" id="actEvalTitulo" required></div>
+          <div class="form-field"><label>Curso *</label><select id="actEvalCurso" required></select></div>
+          <div class="form-field"><label>Asignatura *</label><select id="actEvalAsignatura" required></select></div>
+          <div class="form-field"><label>RA relacionado *</label><select id="actEvalRA" required></select></div>
+          <div class="form-field"><label>Instrumento de evaluación *</label><select id="actEvalInstrumento" required></select></div>
+          <div class="form-field"><label>Valor máximo (puntos) *</label><input type="number" id="actEvalValor" min="1" value="100" required></div>
+          <div class="form-field"><label>Fecha</label><input type="date" id="actEvalFecha"></div>
+        </div>
+      </form>
+    </div>
+    <div class="modal__footer">
+      <button class="btn btn--ghost" onclick="App.cerrarModal('modalActividadEval')">Cancelar</button>
+      <button class="btn btn--primary" id="btnGuardarActividadEval"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    </div>
+  </div>
+</div>

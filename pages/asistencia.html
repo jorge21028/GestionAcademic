@@ -1,0 +1,95 @@
+---
+layout: default
+title: Asistencia
+scripts:
+  - /assets/js/asistencia.js
+---
+
+<div class="toolbar">
+  <div class="toolbar__left" style="gap:14px;">
+    <button class="btn btn--primary" data-tab="registrar" onclick="AsistenciaModulo.cambiarTab('registrar')"><i class="fa-solid fa-clipboard-user"></i> Registrar</button>
+    <button class="btn btn--ghost" data-tab="reportes" onclick="AsistenciaModulo.cambiarTab('reportes')"><i class="fa-solid fa-chart-column"></i> Reportes</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: REGISTRAR ===================== -->
+<div id="tabRegistrar">
+  <div class="card mb-16">
+    <div class="form-grid form-grid--3">
+      <div class="form-field">
+        <label>Curso *</label>
+        <select id="asistenciaCurso"></select>
+      </div>
+      <div class="form-field">
+        <label>Fecha *</label>
+        <input type="date" id="asistenciaFecha">
+      </div>
+      <div class="form-field" style="justify-content:flex-end;">
+        <button class="btn btn--ghost" id="btnMarcarTodosPresentes"><i class="fa-solid fa-check-double"></i> Marcar todos presentes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th></th><th>Estudiante</th><th>Matrícula</th><th style="text-align:center;">Estado</th></tr>
+      </thead>
+      <tbody id="tablaAsistenciaEstudiantes"></tbody>
+    </table>
+  </div>
+  <div id="asistenciaEmptyState"></div>
+
+  <div class="flex" style="justify-content:flex-end; margin-top:16px;">
+    <button class="btn btn--primary" id="btnGuardarAsistencia"><i class="fa-solid fa-floppy-disk"></i> Guardar asistencia del día</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: REPORTES ===================== -->
+<div id="tabReportes" class="hidden">
+  <div class="card mb-16">
+    <div class="form-grid form-grid--3">
+      <div class="form-field">
+        <label>Curso *</label>
+        <select id="reporteCurso"></select>
+      </div>
+      <div class="form-field">
+        <label>Desde</label>
+        <input type="date" id="reporteDesde">
+      </div>
+      <div class="form-field">
+        <label>Hasta</label>
+        <input type="date" id="reporteHasta">
+      </div>
+    </div>
+    <div class="flex gap-8 mt-16">
+      <button class="btn btn--primary" id="btnGenerarReporte"><i class="fa-solid fa-magnifying-glass-chart"></i> Generar reporte</button>
+      <button class="btn btn--ghost" id="btnImprimirReporte"><i class="fa-solid fa-print"></i> Imprimir</button>
+      <button class="btn btn--ghost" id="btnExportarReporte"><i class="fa-solid fa-file-export"></i> Exportar CSV</button>
+    </div>
+  </div>
+
+  <div class="dashboard-grid mb-16">
+    <div class="card">
+      <div class="card__header"><h3 class="card__title"><i class="fa-solid fa-chart-simple"></i> Asistencia por estudiante</h3></div>
+      <canvas id="graficoAsistencia" height="220"></canvas>
+    </div>
+    <div class="card">
+      <div class="card__header"><h3 class="card__title"><i class="fa-solid fa-square-poll-vertical"></i> Resumen del curso</h3></div>
+      <div id="resumenCursoAsistencia"></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table" id="tablaReporteAsistencia">
+      <thead>
+        <tr>
+          <th>Estudiante</th><th>Días trabajados</th><th>Presentes</th><th>Ausentes</th>
+          <th>Tardanzas</th><th>Excusas</th><th>% Asistencia</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoReporteAsistencia"></tbody>
+    </table>
+  </div>
+  <div id="reporteEmptyState"></div>
+</div>

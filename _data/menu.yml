@@ -44,15 +44,15 @@ secciones:
         disponible: false
       - nombre: "Asistencia"
         icono: "fa-solid fa-clipboard-user"
-        url: "#"
-        disponible: false
+        url: "/pages/asistencia.html"
+        disponible: true
 
   - titulo: "Evaluación"
     items:
       - nombre: "Sistema de evaluación"
         icono: "fa-solid fa-star-half-stroke"
-        url: "#"
-        disponible: false
+        url: "/pages/evaluacion.html"
+        disponible: true
 
   - titulo: "Herramientas"
     items:
