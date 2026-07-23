@@ -13,6 +13,8 @@ const APP_SHELL = [
   '/pages/asignaturas.html',
   '/pages/estudiantes.html',
   '/pages/horario.html',
+  '/pages/asistencia.html',
+  '/pages/evaluacion.html',
   '/assets/css/main.css',
   '/assets/js/db.js',
   '/assets/js/utils.js',
@@ -23,6 +25,8 @@ const APP_SHELL = [
   '/assets/js/asignaturas.js',
   '/assets/js/estudiantes.js',
   '/assets/js/horario.js',
+  '/assets/js/asistencia.js',
+  '/assets/js/evaluacion.js',
   '/manifest.json',
 ];
 

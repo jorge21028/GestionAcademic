@@ -1,7 +1,7 @@
 title: "MiDED - Gestión Docente"
 description: "Sistema de gestión docente para Educación Secundaria Técnico Profesional - MINERD República Dominicana"
-baseurl: "/GestionAcademic" # cámbialo a "/nombre-del-repo" si publicas en GitHub Pages bajo un subpath
-url: "https://jorge21028.github.io"
+baseurl: "" # cámbialo a "/nombre-del-repo" si publicas en GitHub Pages bajo un subpath
+url: ""
 lang: es
 
 # Datos del centro/profesor por defecto (editables luego desde Configuración > se guardan en IndexedDB)
