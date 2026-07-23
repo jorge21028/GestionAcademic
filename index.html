@@ -1,0 +1,64 @@
+---
+layout: default
+title: Dashboard
+scripts:
+  - /assets/js/dashboard.js
+---
+
+<div class="flex-between mb-16">
+  <div>
+    <h1 style="margin:0 0 4px;">Panel principal</h1>
+    <p class="text-secondary" style="margin:0;">Resumen de tu actividad docente de hoy</p>
+  </div>
+</div>
+
+<div class="stats-grid" id="statsGrid">
+  <!-- Tarjetas generadas por dashboard.js -->
+</div>
+
+<div class="dashboard-grid">
+  <div>
+    <div class="proxima-clase mb-16" id="proximaClaseCard">
+      <span class="proxima-clase__badge" id="proximaClaseEstado">Cargando...</span>
+      <div id="proximaClaseInfo">
+        <div class="proxima-clase__timer">--:--:--</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h3 class="card__title"><i class="fa-solid fa-calendar-day"></i> Clases de hoy</h3>
+      </div>
+      <div id="clasesHoyLista">
+        <div class="empty-state"><i class="fa-regular fa-calendar"></i><p>Cargando...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card mb-16">
+      <div class="card__header">
+        <h3 class="card__title"><i class="fa-solid fa-bolt"></i> Accesos rápidos</h3>
+      </div>
+      <div class="accesos-rapidos">
+        <a href="{{ '/pages/cursos.html' | relative_url }}" class="acceso-rapido"><i class="fa-solid fa-chalkboard"></i>Cursos</a>
+        <a href="{{ '/pages/estudiantes.html' | relative_url }}" class="acceso-rapido"><i class="fa-solid fa-users"></i>Estudiantes</a>
+        <a href="{{ '/pages/asignaturas.html' | relative_url }}" class="acceso-rapido"><i class="fa-solid fa-book"></i>Asignaturas</a>
+        <a href="{{ '/pages/horario.html' | relative_url }}" class="acceso-rapido"><i class="fa-solid fa-calendar-days"></i>Horario</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__header">
+        <h3 class="card__title"><i class="fa-solid fa-shield-halved"></i> Estado del sistema</h3>
+      </div>
+      <p class="text-secondary" style="font-size:0.85rem;">
+        <i class="fa-solid fa-circle-check" style="color:var(--color-success);"></i>
+        Todos tus datos se guardan localmente en este navegador (IndexedDB). No requiere internet.
+      </p>
+      <button class="btn btn--ghost mt-16" onclick="Backup.exportar()" style="width:100%;">
+        <i class="fa-solid fa-cloud-arrow-down"></i> Generar respaldo ahora
+      </button>
+    </div>
+  </div>
+</div>
